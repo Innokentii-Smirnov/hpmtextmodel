@@ -373,7 +373,7 @@ class Word:
       selection.lexeme for selection in self.selections
       if selection is not None
     )
-    for analysis_number in self.analyses:
+    for analysis_number in list(self.analyses):
       if analysis_number not in selected_analysis_numbers:
         self.delete_analysis(analysis_number)
         modified = True
