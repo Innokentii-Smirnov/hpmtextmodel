@@ -147,10 +147,11 @@ class Text:
         modified = True
     return modified
 
-  def delete_not_selected_analyses(self) -> bool:
+  def delete_not_selected_analyses(self, language: Optional[Language] = None) -> bool:
     modified = False
     for word in self.words:
-      word_modified = word.delete_not_selected_analyses()
-      if word_modified:
-        modified = True
+      if language is None or word.lang == language:
+        word_modified = word.delete_not_selected_analyses()
+        if word_modified:
+          modified = True
     return modified

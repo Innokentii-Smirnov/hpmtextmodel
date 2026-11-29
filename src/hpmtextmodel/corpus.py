@@ -158,3 +158,10 @@ class Corpus:
             wordform_types.add(word.transliteration)
     for wordform_type in sorted(wordform_types):
       print(wordform_type)
+
+  def delete_not_selected_analyses(self, output_directory: str,
+                                   language: Optional[Language] = None) -> None:
+    for text in self.texts:
+      modified = text.delete_not_selected_analyses(language)
+      if modified:
+        text.store_in(output_directory)
