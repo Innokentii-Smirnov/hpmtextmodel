@@ -78,6 +78,18 @@ if __name__ == '__main__':
     '--tag-name',
     help='Restrict the search to child elements with the given tag name'
   )
+  del_not_sel_an_parser = subparsers.add_parser(
+    'delete_not_selected_analyses',
+    help='Delete morphological analyses which are not selected'
+  )
+  del_not_sel_an_parser.add_argument(
+    '--' + OUTPUT_DIRECTORY_ARGUMENT_NAME,
+    help='A directory to store modified files'
+  )
+  del_not_sel_an_parser.add_argument(
+    '--language', choices=LANGUAGES,
+    help='Delete not selected analyses only for words in the specified language'
+  )
   args = parser.parse_args()
   corpus = Corpus(args.input_directory)
   subparser_args = {key: value for key, value in vars(args).items()
