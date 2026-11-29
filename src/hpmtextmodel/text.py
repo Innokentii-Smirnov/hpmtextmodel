@@ -146,3 +146,11 @@ class Text:
         word.assign_composite_selections()
         modified = True
     return modified
+
+  def delete_not_selected_analyses(self) -> bool:
+    modified = False
+    for word in self.words:
+      word_modified = word.delete_not_selected_analyses()
+      if word_modified:
+        modified = True
+    return modified
