@@ -18,6 +18,7 @@ from bs4.element import NavigableString
 from os.path import exists
 from os import remove
 from logging import getLogger
+from .contains_preserved_sign import contains_preserved_sign
 logger = getLogger(__name__)
 
 SELECTION_ATTR = 'mrp0sel'
@@ -378,6 +379,9 @@ class Word:
         self.delete_analysis(analysis_number)
         modified = True
     return modified
+
+  def contains_preserved_sign(self) -> bool:
+    return contains_preserved_sign(self.tag)
 
 if __name__ == '__main__':
   import sys
