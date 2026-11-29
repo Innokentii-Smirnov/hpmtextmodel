@@ -42,6 +42,11 @@ INTERAL_OPTIONAL_BOUNDARY = regex.compile(
   r'(?<!^(\]|\]?x)?)' + ESC_OPT_BOUNDARY + r'(?!(\[|x\[?| )?$)'
 )
 
+ANALYSIS_ATTRIBUTE_PREFIX = 'mrp'
+
+def get_analysis_attribute(analysis_number: int) -> str:
+  return ANALYSIS_ATTRIBUTE_PREFIX + str(analysis_number)
+
 def word_segmentation_is_ambiguous(transcription: str) -> bool:
   return INTERAL_OPTIONAL_BOUNDARY.search(transcription) is not None
 
@@ -356,6 +361,23 @@ class Word:
           if child.string is not None and substring in child.string:
             return True
     return False
+
+  def delete_analysis(self, analysis_number: int) -> None:
+    analysis_attribute = get_analysis_attribute(analysis_number)
+    del self.tag.attrs[analysis_attribute]
+    del self.analyses[analysis_number]
+
+  def delete_not_selected_analyses(self) -> bool:
+    modified = False
+    selected_analysis_numbers: set[int] = set(
+      selection.lexeme for selection in self.selections
+      if selection is not None
+    )
+    for analysis_number in self.analyses:
+      if analysis_number not in selected_analysis_numbers:
+        self.delete_analysis(analysis_number)
+        modified = True
+    return modified
 
 if __name__ == '__main__':
   import sys
