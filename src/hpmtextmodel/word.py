@@ -205,7 +205,11 @@ class Word:
                 selection.gramm_form = first(morph.morph_tags)
                 self.write_selections()
 
-  def replace_in_transliteration(self, pattern: re.Pattern[str], replacement: str) -> bool:
+  def replace_in_transliteration(self, pattern: re.Pattern[str], replacement: str, wordlist: set[str] | None) -> bool:
+    if wordlist is not None:
+      transliteration = self.transliteration
+      if transliteration not in wordlist:
+        return False
     if pattern.search(self.transliteration) is None:
       return False
     new_transliteration = pattern.sub(replacement, self.transliteration)

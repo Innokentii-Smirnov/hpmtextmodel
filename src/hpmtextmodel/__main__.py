@@ -25,6 +25,10 @@ if __name__ == '__main__':
   repl_translit_subparser.add_argument('replacement', help='The replacement string')
   repl_translit_subparser.add_argument('--' + OUTPUT_DIRECTORY_ARGUMENT_NAME,
                                        help='A directory to store modified files')
+  repl_translit_subparser.add_argument(
+    '--wordlist-file-name',
+    help='The name of a file containing a list of word-forms (each on a new line) in which the replacement should be performed'
+  )
   repl_translit_subparser.add_argument('--language', choices=LANGUAGES,
                                        help='The language for which to perform the replacement')
   norm_brack_parser = subparsers.add_parser('normalize_brackets',

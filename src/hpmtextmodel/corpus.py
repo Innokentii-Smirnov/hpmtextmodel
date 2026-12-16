@@ -16,6 +16,7 @@ from .word import Word
 from .morph import Morph, Annotation
 from .bracket import BracketType
 from .language import Language
+from .loading import load_wordlist
 logger = getLogger(__name__)
 
 PROCESSED_FILE_LOGGER_NAME = 'processed_files'
@@ -94,13 +95,19 @@ class Corpus:
       yield own_text, other_text
 
   def replace_in_transliteration(self, substring_pattern: str, replacement: str,
-                                 output_directory: str, language: Optional[str] = None) -> None:
+                                 output_directory: str,
+                                 wordlist_file_name: str | None,
+                                 language: Optional[str] = None) -> None:
+    if wordlist_file_name is not None:
+      wordlist = load_wordlist(wordlist_file_name)
+    else:
+      wordlist = None
     pattern = re.compile(substring_pattern)
     for text in self.texts:
       modified = False
       for word in text.words:
         if language is None or word.lang == language:
-          word_modified = word.replace_in_transliteration(pattern, replacement)
+          word_modified = word.replace_in_transliteration(pattern, replacement, wordlist)
           modified = modified or word_modified
       if modified:
         text.store_in(output_directory)
