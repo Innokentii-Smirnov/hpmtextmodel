@@ -19,6 +19,7 @@ from os.path import exists
 from os import remove
 from logging import getLogger
 from .contains_preserved_sign import contains_preserved_sign
+from .wordlist_lookup import is_on_the_wordlist
 logger = getLogger(__name__)
 
 SELECTION_ATTR = 'mrp0sel'
@@ -207,8 +208,7 @@ class Word:
 
   def replace_in_transliteration(self, pattern: re.Pattern[str], replacement: str, wordlist: set[str] | None) -> bool:
     if wordlist is not None:
-      transliteration = self.transliteration
-      if transliteration not in wordlist:
+      if not is_on_the_wordlist(self.tag, wordlist):
         return False
     if pattern.search(self.transliteration) is None:
       return False
