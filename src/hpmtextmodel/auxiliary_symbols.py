@@ -13,7 +13,7 @@ def is_auxiliary_symbol(tag: Tag) -> bool:
     return tag.name in AUXILIARY_SYMBOL_TAG_NAMES
 
 def remove_auxiliary_symbols(tag: Tag) -> None:
-    for child in tag.children:
+    for child in list(tag.children):
         if isinstance(child, Tag) and is_auxiliary_symbol(child):
             child.extract()
 
