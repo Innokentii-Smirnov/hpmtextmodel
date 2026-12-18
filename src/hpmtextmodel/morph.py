@@ -148,6 +148,13 @@ class Morph:
         else:
             encl_tag = None
         return (self.segmentation, morph_tag or '_', encl_tag or '_')
+
+    def replace_translation(self, old_translation: str, new_translation: str) -> bool:
+      modified = False
+      if self.translation == old_translation:
+        self.translation = new_translation
+        modified = True
+      return modified
         
 class SingleMorph(Morph):
     

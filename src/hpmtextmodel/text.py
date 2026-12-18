@@ -155,3 +155,17 @@ class Text:
         if word_modified:
           modified = True
     return modified
+
+  def get_words(self, language: str | None) -> Iterable[Word]:
+    if language is None:
+      return self.words
+    else:
+      return filter(lambda word: word.lang == language, self.words)
+
+  def replace_translation(self, old_translation: str, new_translation: str, language: str | None) -> bool:
+    modified = False
+    for word in self.get_words(language):
+      word_modified = word.replace_translation(old_translation, new_translation)
+      if word_modified:
+        modified = True
+    return modified

@@ -121,6 +121,11 @@ class Word:
   def __getitem__(self, number: int) -> Morph | None:
     return Morph.parse(self.analyses[number])
 
+  def __setitem__(self, index: int, morph: Morph) -> None:
+    analysis = str(morph)
+    self.analyses[index] = analysis
+    self.write_analysis(index)
+
   @property
   def annotations(self) -> list[Annotation]:
     annotations = list[Annotation]()
@@ -386,6 +391,22 @@ class Word:
 
   def contains_preserved_sign(self) -> bool:
     return contains_preserved_sign(self.tag)
+
+  @property
+  def morphs(self) -> Iterable[tuple[int, Morph]]:
+    for index, analysis in self.analyses.items():
+      morph = Morph.parse(analysis)
+      if morph is not None:
+        yield index, morph
+
+  def replace_translation(self, old_translation: str, new_translation: str) -> bool:
+    modified = False
+    for index, morph in self.morphs:
+      morph_modified = morph.replace_translation(old_translation, new_translation)
+      if morph_modified:
+        modified = True
+        self[index] = morph
+    return modified
 
 if __name__ == '__main__':
   import sys

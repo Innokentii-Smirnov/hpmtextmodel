@@ -172,3 +172,10 @@ class Corpus:
       modified = text.delete_not_selected_analyses(language)
       if modified:
         text.store_in(output_directory)
+
+  def replace_translation(self, output_directory: str, old_translation: str,
+                          new_translation: str, language: str | None) -> None:
+    for text in self.texts:
+      modified = text.replace_translation(old_translation, new_translation, language)
+      if modified:
+        text.store_in(output_directory)
