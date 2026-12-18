@@ -94,6 +94,26 @@ if __name__ == '__main__':
     '--language', choices=LANGUAGES,
     help='Delete not selected analyses only for words in the specified language'
   )
+  repl_translation_parser = subparsers.add_parser(
+    'replace_translation',
+    help='Replace some translation with another one for all words which have this translation'
+  )
+  repl_translation_parser.add_argument(
+    '--' + OUTPUT_DIRECTORY_ARGUMENT_NAME,
+    help='A directory to store modified files'
+  )
+  repl_translation_parser.add_argument(
+    'old_translation',
+    help='The translation to replace'
+  )
+  repl_translation_parser.add_argument(
+    'new_translation',
+    help='The translation to set for words with old_translation'
+  )
+  repl_translation_parser.add_argument(
+    '--language', choices = LANGUAGES,
+    help='Replace translation only for words in the specified language'
+  )
   args = parser.parse_args()
   corpus = Corpus(args.input_directory)
   subparser_args = {key: value for key, value in vars(args).items()
